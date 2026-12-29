@@ -37,7 +37,6 @@
     <tbody id="cashRows"></tbody>
   </table>
 
-  <!-- 三、對話窗 -->
   <div class="modal" id="addCashModal" tabindex="-1">
     <div class="modal-dialog">
       <div class="modal-content">
@@ -92,9 +91,32 @@
 <!-- 資產 -->
     <div class="card">
         <h1>資產:</h1><button type="button" class="btn add asset stock" data-bs-toggle="modal"
-            data-bs-target="#addAssetModal">+新增資產</button>
+            data-bs-target="#addRealPropertyModal">+新增不動產</button>
+            <button type="button" class="btn add asset stock" data-bs-toggle="modal"
+            data-bs-target="#addPersonalPropertyModal">+新增動產</button>
         <h2>不動產:</h2>
-        <h2>資產:</h2>
+ <table class="table">
+            <thead>
+                <tr>
+                    <th>名稱:</th>
+                    <th>市值:</th>
+                </tr>
+            </thead>
+            <tbody id="RealPropertyRows">
+        </table>
+
+
+        <h2>動產:</h2>
+<table class="table">
+            <thead>
+                <tr>
+                    <th>名稱:</th>
+                    <th>市值:</th>
+                </tr>
+            </thead>
+            <tbody id="PersonalPropertyRows">
+        </table>
+
     </div>
 
     <!-- 負債 -->
@@ -102,8 +124,18 @@
     <div class="card">
         <h1>負債:</h1><button type="button" class="btn add debt stock" data-bs-toggle="modal"
             data-bs-target="#addDebtModal">+新增負債</button>
-        <h2>不動產:</h2>
-        <h2>資產:</h2>
+
+            <table class="table">
+            <thead>
+                <tr>
+                    <th>名稱:</th>
+                    <th>金額:</th>
+                </tr>
+            </thead>
+            <tbody id="DebtRows">
+        </table>
+
+       
     </div>
 
 <!-- 股票Modal -->
@@ -147,20 +179,37 @@
                     </div>
                 </div></div>
                 <!-- 資產Modal -->
-                <div class="modal" id="addAssetModal" tabindex="-1">
+                <div class="modal" id="addRealPropertyModal" tabindex="-1">
                     <div class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header">
-                                <h5 class="modal-title">新增資產</h5>
+                                <h5 class="modal-title">+新增不動產</h5>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                     aria-label="Close"></button>
                             </div>
                             <div class="modal-body">
-                                <label for="">資產名稱<input type="text"></label>
-                                <label for="">金額<input type="number"></label>
+                                <label for="">資產名稱<input type="text" id="RealPropertyNameInput"></label>
+                                <label for="">金額<input type="number" id="RealPropertyAmountInput"></label>
                             </div>
                             <div class="modal-footer">
-                            <button type="button" class="btn btn-primary">儲存資料</button>
+                            <button type="button" class="btn btn-primary" id="saveRealPropertyButton">儲存資料</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        </div>
+                        </div></div></div>
+                        <div class="modal" id="addPersonalPropertyModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">+新增動產</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <label for="">資產名稱<input type="text" id="PersonalPropertyNameInput"></label>
+                                <label for="">金額<input type="number" id="PersonalPropertyAmountInput"></label>
+                            </div>
+                            <div class="modal-footer">
+                            <button type="button" class="btn btn-primary" id="savePersonalPropertyButton">儲存資料</button>
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
                         </div>
                             
@@ -176,11 +225,11 @@
                                         aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <label for="">負債名稱<input type="text"></label>
-                                    <label for="">金額<input type="number"></label>
+                                    <label for="">負債名稱<input type="text" id="DebtNameInput"></label>
+                                    <label for="">金額<input type="number" id="DebtAmountInput"></label>
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-primary">儲存資料</button>
+                                    <button type="button" class="btn btn-primary" id="saveDebtButton">儲存資料</button>
                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
                                 </div>
                             </div>
@@ -205,7 +254,7 @@ addCashModal.addEventListener("show.bs.modal",(event)=>{
 saveCashButton.addEventListener("click",()=>{
     const amount=Number(amountInput.value.trim())
     if (amount<=0){
-        alert("輸入資料有誤或缺失")
+        alert("輸入資料有誤或缺失，如是負數請填負債欄位")
         return
     }
     const row=cashRows.insertRow()
@@ -248,6 +297,63 @@ setupStockForm("US","addUSStockModal")
 setupStockForm("TW","addTWStockModal")
 
 
+  //新增資產數據
+function setupPropertyForm(propertyType,modalId){
+const modal = document.getElementById(modalId)
+const nameInput = document.getElementById(propertyType + "NameInput")
+const amountInput = document.getElementById(propertyType + "AmountInput")
+const saveButton = document.getElementById("save"+propertyType + "Button")
+const propertyRows = document.getElementById(propertyType + "Rows")
+
+saveButton.addEventListener("click",()=>{
+    const property =nameInput.value.trim()
+    const propertyAmount =Number(amountInput.value.trim())
+    if (property ===""||propertyAmount<=0){
+        alert("輸入資料有誤或缺失")
+        return
+    }
+const row=propertyRows.insertRow()
+row.insertCell().textContent=property
+row.insertCell().textContent=propertyAmount
+
+nameInput.value = ""
+amountInput.value = ""
+bootstrap.Modal.getInstance(modal).hide()//表格填完後會自動關閉對話窗
+
+})
+}
+setupPropertyForm("RealProperty","addRealPropertyModal")
+setupPropertyForm("PersonalProperty","addPersonalPropertyModal")
+
+
+
+  //新增負債數據
+function setupDebtForm(modalId){
+    
+const modal = document.getElementById(modalId)
+const DebtNameInput = document.getElementById( "DebtNameInput")
+const DebtAmountInput = document.getElementById("DebtAmountInput")
+const saveDebtButton = document.getElementById("saveDebtButton")
+const DebtRows = document.getElementById("DebtRows")
+
+saveDebtButton.addEventListener("click",()=>{
+    const DebtName =DebtNameInput.value.trim()
+    const DebtAmount =Number(DebtAmountInput.value.trim())
+    if (DebtName ===""||DebtAmount<=0){
+        alert("輸入資料有誤或缺失")
+        return
+    }
+const row=DebtRows.insertRow()
+row.insertCell().textContent=DebtName
+row.insertCell().textContent=DebtAmount
+
+DebtNameInput.value = ""
+DebtAmountInput.value = ""
+bootstrap.Modal.getInstance(modal).hide()//表格填完後會自動關閉對話窗
+
+})
+}
+setupDebtForm("addDebtModal")
 
 
 </script>
