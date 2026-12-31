@@ -11,10 +11,10 @@
 <body>
 
     <h1>會員登入</h1>
-<h3>帳號: <input type="text"></h3>
-<h3>密碼: <input type="password"></h3>
+<h3>帳號: <input type="text" id="account"></h3>
+<h3>密碼: <input type="password" id="password"></h3>
 
-<h3><button type="button" class="btn btn-primary">登入</button></h3>
+<h3><button type="button" class="btn btn-primary" id="loginButton">登入</button></h3>
 <div>
     <a href="Foret.html">忘記密碼 |</a>
    
@@ -27,5 +27,34 @@
 
 <h3><button type="button" class="btn btn-primary">Google登入</button></h3>
     
+
+<script>
+
+document.getElementById("loginButton").addEventListener("click", async ()=>{
+const account = document.getElementById("account").value.trim();
+const password = document.getElementById("password").value.trim();
+
+const response = await fetch("http://127.0.0.1:8080/api/member/login",{
+    method:"POST",
+    headers:{
+        "Content-Type":"application/json"
+    },
+    credentials:"include",
+    body:JSON.stringify({account,password})
+})
+
+const result = await response.json();
+if(response.ok){
+    location.href="Frontend.html";
+}else{
+    alert(result.message);
+}
+
+})
+
+
+
+</script>
+
 </body>
 </html>

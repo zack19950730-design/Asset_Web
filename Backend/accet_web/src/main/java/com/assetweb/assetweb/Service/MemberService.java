@@ -1,4 +1,5 @@
 package com.assetweb.assetweb.Service;
+import com.assetweb.assetweb.DTO.LoginRequest;
 import com.assetweb.assetweb.Entity.Member;
 import com.assetweb.assetweb.DTO.RegisterRequest;
 import com.assetweb.assetweb.Repository.MemberRepository;
@@ -7,6 +8,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import com.assetweb.assetweb.DTO.LoginRequest;
 @Service
 public class MemberService {
     private final MemberRepository memberRepository;
@@ -37,4 +39,13 @@ public class MemberService {
 
 
     }
+    public Member login(LoginRequest request){
+        String account= request.getAccount().trim();
+        Member member = memberRepository.findByAccount(account).orElseThrow(()->new ResponseStatusException(HttpStatus.UNAUTHORIZED,"帳號或密碼錯誤"));
+        if(!passwordEncoder.matches(request.getPassword(),member.getPassword())){
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,"帳號或密碼錯誤");
+        }
+return member;
+    }
+
 }
