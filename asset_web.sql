@@ -33,7 +33,7 @@ CREATE TABLE `assets` (
   `category` varchar(20) NOT NULL COMMENT '資產類別：不動產、動產',
   `name` varchar(100) NOT NULL COMMENT '名稱',
   `amount` decimal(20,2) NOT NULL COMMENT '金額'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='資產';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='資產';
 
 -- --------------------------------------------------------
 
@@ -45,7 +45,7 @@ CREATE TABLE `cash` (
   `members_id` bigint NOT NULL COMMENT '會員編號',
   `twd` decimal(20,2) NOT NULL DEFAULT '0.00' COMMENT '台幣',
   `usd` decimal(20,2) NOT NULL DEFAULT '0.00' COMMENT '美金'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='現金';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='現金';
 
 -- --------------------------------------------------------
 
@@ -58,7 +58,7 @@ CREATE TABLE `debt` (
   `members_id` bigint NOT NULL COMMENT '會員編號',
   `name` varchar(100) NOT NULL COMMENT '名稱',
   `amount` decimal(20,2) NOT NULL COMMENT '金額'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='負債';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='負債';
 
 -- --------------------------------------------------------
 
@@ -88,7 +88,7 @@ CREATE TABLE `stocks` (
   `market` varchar(2) NOT NULL COMMENT '市場：TW、US',
   `name` varchar(20) NOT NULL COMMENT '股票代號',
   `shares` decimal(20,6) NOT NULL COMMENT '持股數量'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='股票持股';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='股票持股';
 
 --
 -- 已傾印資料表的索引
